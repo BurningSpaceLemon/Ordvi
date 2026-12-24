@@ -1,0 +1,6 @@
+/** Invite links are local prototypes until invitation acceptance and replay protection are implemented. */
+export type Invite = {version:1;gameId:string;inviterPublicKey:string;token:string;createdAt:number};
+function randomHex(bytes:number){return Array.from(crypto.getRandomValues(new Uint8Array(bytes)),b=>b.toString(16).padStart(2,'0')).join('');}
+export function createInvite(inviterPublicKey:string):Invite{if(!/^[0-9a-f]{64}$/.test(inviterPublicKey))throw new Error('Invalid public key');return {version:1,gameId:randomHex(16),inviterPublicKey,token:randomHex(32),createdAt:Date.now()};}
+export function invitationUrl(invite:Invite):string{const url=new URL(location.href);url.search='';url.hash='invite='+encodeURIComponent(btoa(JSON.stringify(invite)));return url.toString();}
+export function readInvite(url:string):Invite|null{try{const hash=new URL(url).hash;const p=new URLSearchParams(hash.slice(1));const encoded=p.get('invite');if(!encoded)return null;const invite=JSON.parse(atob(encoded)) as Invite;if(invite.version!==1||!/^[a-f0-9]{32}$/.test(invite.gameId)||!/^[a-f0-9]{64}$/.test(invite.inviterPublicKey)||!/^[a-f0-9]{64}$/.test(invite.token)||!Number.isFinite(invite.createdAt))return null;return invite;}catch{return null;}}
