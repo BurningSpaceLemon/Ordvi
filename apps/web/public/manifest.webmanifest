@@ -1,0 +1,10 @@
+{
+  "name": "Ordvi Chess Café",
+  "short_name": "Ordvi",
+  "description": "Private correspondence chess and draughts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#201a17",
+  "theme_color": "#201a17",
+  "icons": []
+}
