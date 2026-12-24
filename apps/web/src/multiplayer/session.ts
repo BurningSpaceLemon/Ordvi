@@ -5,7 +5,7 @@ import { publishToRelays, queryRelays } from '../sync/relays';
 import { createInvite, invitationUrl, readInvite, type Invite } from '../invitations/invitations';
 import { Chess } from 'chess.js';
 
-const KIND = 30078; // application-specific encrypted events, not NIP-17 gift wraps
+const KIND = 2777; // regular, non-replaceable app-specific encrypted events; not NIP-17 gift wraps
 const STORE = 'ordvi.games.prototype.v1';
 export type GameRecord = { gameId: string; peer: string | null; inviteToken: string | null; side: 'w' | 'b'; createdAt: number };
 type Packet = { type: 'accept'; gameId: string; token: string; player: string } |
